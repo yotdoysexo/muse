@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muse Xat Space</title>
+    <!-- Fuente Josefin Sans de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CÓDIGO ORIGINAL CON AJUSTE BY HOODIE
+           ============================================ */
+
+        @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&display=swap');
+
+        /* reset default css */
+        html,
+        body {
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        a {
+            color: gray;
+            text-decoration: none;
+        }
+
+        h1,
+        h3,
+        p {
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+        body {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(
+                to left bottom,
+                #051937,
+                #2e3066,
+                #654493,
+                #a853b8,
+                #f25ed3
+            );
+        }
+
+        /* ----------------------------------------------------- */
+        :root {
+            --color--gray-300: #e0e0e0;
+            --color--pink-500: #cc0066;
+            --color--blue-800: #000033;
+        }
+
+        .card__father {
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* hover */
+        .card__father:hover .card {
+            transform: translatey(-15px) translatex(15px);
+            transition: all 1s ease;
+        }
+
+        .card__father:hover .card_front_img {
+            border-radius: 8px 8px 0 0;
+        }
+        .card__father:hover .card_front_img img {
+            transform: scale(1.1);
+            transition: all 0.6s ease;
+        }
+        .card__father:hover .card_front_img::after {
+            transform: scale(1, 0);
+        }
+
+        .card__father:hover h1 {
+            clip-path: polygon(19% 0, 90% 0, 82% 100%, 10% 100%);
+            width: 100%;
+            color: white;
+            background: var(--color--pink-500);
+            transition: all 1s ease-out;
+        }
+
+        .card__father:hover .card::after,
+        .card__father:hover .card::before {
+            background: var(--color--pink-500);
+            backface-visibility: hidden;
+            transition: all 1s ease-out;
+        }
+
+        /* CLASE .rotate ELIMINADA */
+
+        /* todo estructura */
+        .card {
+            position: relative;
+            width: 330px;
+            height: 550px;
+            border-radius: 8px;
+            background-color: white;
+            transform-style: preserve-3d;
+            transition: all 0.6s ease;
+        }
+
+        .card__front,
+        .card__back {
+            position: absolute;
+            border-radius: 8px;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .card_front_p {
+            margin-left: 1rem;
+        }
+
+        .card_front_title,
+        .card_front_footer {
+            height: 2.5rem;
+            transform: translateZ(50px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card_front_title h1 {
+            padding: 5px 0 5px 0;
+            background: var(--color--gray-300);
+            clip-path: polygon(19% 0, 90% 0, 82% 100%, 10% 100%);
+            transition: all 1s ease-out;
+        }
+
+        .card_front_title .title {
+            text-align: center;
+            width: 90%;
+        }
+
+        .card_front_footer #footer {
+            color: gray;
+            font-size: 0.9rem;
+        }
+
+        .card_front_title {
+            margin-top: 1rem;
+        }
+
+        /* lineas decorado */
+        .card::after,
+        .card::before {
+            position: absolute;
+            content: "";
+            z-index: 2;
+            transition: all 1s ease-out;
+        }
+
+        .card::after {
+            width: 40%;
+            height: 25%;
+            top: 0;
+            left: 0;
+            background: var(--color--gray-300);
+            clip-path: polygon(
+                25% 0,
+                85% 0,
+                30% 55%,
+                30% 40%,
+                70% 0,
+                50% 0,
+                0 50%,
+                0 25%
+            );
+        }
+
+        .card::before {
+            width: 100%;
+            height: 40%;
+            background: var(--color--gray-300);
+            bottom: 0;
+            left: 0;
+            border-radius: 0 0 8px 8px;
+            clip-path: polygon(
+                0 0,
+                10% 0,
+                0 20%,
+                0 30%,
+                15% 0,
+                20% 0,
+                0 40%,
+                0 100%,
+                100% 100%,
+                100% 80%,
+                90% 100%,
+                85% 100%,
+                95% 80%,
+                90% 80%,
+                80% 100%,
+                0 100%
+            );
+        }
+
+        /* ============================================
+           REDES SOCIALES 
+           ============================================ */
+        .social {
+            width: 45%; /* Contenedor más estrecho para juntar iconos */
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            justify-content: space-between; /* Espacio uniforme */
+            align-items: center;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .social li {
+            display: inline-block;
+            margin: 0 2px; /* Espacio mínimo entre iconos */
+        }
+
+        .social .icon {
+            color: gray;
+            font-size: 22px;
+            transition: all 0.6s ease;
+            display: block;
+        }
+
+        .social .icon:hover {
+            color: var(--color--pink-500);
+            transform: translatey(-8px);
+            transition: all 0.4s ease;
+        }
+
+        /* Línea izquierda - MÁS LARGA */
+        .social::before {
+            content: '';
+            position: absolute;
+            left: -60px; /* Más separada del contenedor */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px; /* Línea más larga (antes 30px) */
+            height: 4px;
+            background: transparent;
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        /* Línea derecha - MÁS LARGA */
+        .social::after {
+            content: '';
+            position: absolute;
+            right: -60px; /* Más separada del contenedor */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px; /* Línea más larga (antes 30px) */
+            height: 4px;
+            background: transparent;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        /* Hover: las líneas se expanden ligeramente */
+        .social:hover::before,
+        .social:hover::after {
+            background: var(--color--pink-500);
+            width: 52px; /* Expansión proporcional */
+        }
+
+        /* degradado en imagen */
+        .card_front_img {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s ease;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .card_front_img::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background: RGBA(202, 207, 210, 0.39);
+            left: 0;
+            bottom: 0;
+            transform-origin: bottom;
+            transition: all 0.6s ease;
+        }
+
+        .card_front_img img {
+            width: 330px;
+            transition: all 0.6s ease;
+            display: block;
+        }
+
+        /* ----------Back------------------- */
+        .card__back {
+            position: relative;
+            transform: rotateY(-180deg);
+            background: var(--color--blue-800);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card__back .icon_back {
+            font-size: 2rem;
+            text-align: center;
+        }
+        .card__back .icon_back a {
+            color: var(--color--pink-500);
+        }
+
+        .card__back .author_back {
+            color: var(--color--gray-300);
+            font-size: 0.7rem;
+        }
+        .card__back .author_back span {
+            position: absolute;
+            transform: rotate(90deg);
+            top: 10%;
+            right: 0;
+        }
+
+        .card__back::after {
+            position: absolute;
+            content: "";
+            border: solid 2px white;
+            z-index: 3;
+            border-radius: 8px;
+            width: calc(330px - 18px);
+            height: calc(550px - 18px);
+            top: 7px;
+            left: 7px;
+        }
+
+/* Botón flotante MUSICA */
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: none; /* Fondo completamente eliminado */
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 40px; /* Tamaño más grande para el símbolo */
+            padding: 0;
+            margin: 0;
+            width: auto; /* Ancho automático según contenido */
+            height: auto; /* Alto automático según contenido */
+            /* Sombra aplicada directamente al texto/símbolo */
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(255, 255, 255, 0.3),
+                0 0 15px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efecto al pasar el mouse */
+        #music-toggle:hover {
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Efecto al hacer clic */
+        #music-toggle:active {
+            transform: scale(0.9);
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(255, 255, 255, 0.2);
+        }
+    /* Bloquear selección de texto */
+html, body {
+  -webkit-user-select: none; /* Chrome / Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE */
+  user-select: none;         /* Estándar */
+}
+
+    </style>
+</head>
+<body>
+    <!-- HTML ORIGINAL -->
+    <div class="conteiner__card">
+        <div class="card__father">
+            <div class="card">
+                <div class="card__front">
+                    <div class="body__card_front">
+                        <div class="card_front_img">
+                            <img src="https://pbs.twimg.com/media/FCMkEfQXsAMc-a2.jpg" alt="">
+                        </div>
+                        <div class="card_front_content">
+                            <div class="card_front_title">
+                                <h1 class="title">𝓜𝓾𝓼𝓮</h1>
+                            </div>
+                            <p class="card_front_p">Love hurts, but it saved my soul. What did you leave me besides the ghosts of us? You’re nothing but a phantom of my past do you expect me to survive like this?</p>
+                            <div class="card_front_social">
+                                <ul class="social">
+                                    <li><i class="fa-brands fa-youtube icon"></i></li>
+                                    <li><i class="fa-brands fa-twitter-square icon"></i></li>
+                                    <li><i class="fa-brands fa-github-square icon"></i></li>
+                                </ul>
+                            </div>
+                            <div class="card_front_footer">
+                                <h3 id="footer" class="title">Copyright 2026</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card__back">
+                    <div class="body__card_back">
+                        <div class="icon_back">
+                            <a href="#"><i class="fa-brands fa-codepen"></i></a>
+                        </div>
+                        <h3 class="author_back">XAT SPACE<span>Hoode</span></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Font Awesome -->
+    <script src="https://kit.fontawesome.com/388165e45e.js" crossorigin="anonymous"></script>
+
+<!-- Botón flotante -->
+    <button id="music-toggle">🔇</button>
+    
+    <!-- Reproductor oculto -->
+    <audio id="bg-music" loop>
+        <source src="muse.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        // Intentar autoplay (puede fallar)
+        music.play().then(() => {
+            isPlaying = true;
+            toggleBtn.textContent = '❚❚';
+        }).catch(() => {
+            isPlaying = false;
+            toggleBtn.textContent = '▶';
+        });
+
+        // Control manual
+        toggleBtn.addEventListener('click', () => {
+            isPlaying ? music.pause() : music.play();
+            isPlaying = !isPlaying;
+            toggleBtn.textContent = isPlaying ? '❚❚' : '▶';
+        });
+    </script>
+
+<script>
+// Script de protección contra inspección de código
+    
+// 1. Deshabilitar clic derecho
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+
+// 2. Deshabilitar teclas de acceso
+document.addEventListener('keydown', function(e) {
+    // Ctrl+U (Ver código fuente)
+    if (e.ctrlKey && e.keyCode === 85) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+S (Guardar página)
+    if (e.ctrlKey && e.keyCode === 83) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+I (Abrir DevTools)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+J (Abrir consola)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+C (Selector de elementos)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // F12 (Herramientas de desarrollo)
+    if (e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// 3. Detectar apertura de DevTools mediante intervalos
+(function() {
+    var devtools = { open: false };
+    var threshold = 160; // Umbral en píxeles
+    
+    var emitEvent = function(state) {
+        if (devtools.open !== state) {
+            devtools.open = state;
+            if (state) {
+                // Redirigir o mostrar contenido falso cuando abren DevTools
+                document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+                document.body.style.backgroundColor = 'black';
+            }
+        }
+    };
+    
+    setInterval(function() {
+        var widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        var heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        
+        if ((widthThreshold || heightThreshold) && !window.screenLeft && !window.screenTop) {
+            emitEvent(true);
+        } else {
+            emitEvent(false);
+        }
+    }, 500);
+})();
+
+// 4. Protección adicional para Chrome DevTools
+(function() {
+    var element = new Image();
+    var devtoolsOpen = false;
+    Object.defineProperty(element, 'id', {
+        get: function() {
+            devtoolsOpen = true;
+            document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+            document.body.style.backgroundColor = 'black';
+        }
+    });
+    
+    console.log('%c', element);
+    
+    setInterval(function() {
+        devtoolsOpen = false;
+        console.log('%c', element);
+        console.clear();
+        if (devtoolsOpen) {
+            document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+            document.body.style.backgroundColor = 'black';
+        }
+    }, 1000);
+})();
+
+// 5. Bloquear atajos de teclado adicionales
+document.addEventListener('keydown', function(e) {
+    // Alt+Shift+I (Firefox DevTools)
+    if (e.altKey && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+I (Mac Chrome)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+J (Mac Chrome Console)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+C (Mac Chrome Inspector)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Shift+F10 (Menú contextual)
+    if (e.shiftKey && e.keyCode === 121) {
+        e.preventDefault();
+        return false;
+    }
+});
+</script>
+</body>
+</html>
